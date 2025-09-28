@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCCG GOODNEWS PARISH - USSD Giving</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f2027;
+      background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+      width: 95%;
+      max-width: 500px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      background: #00c6ff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0072ff;
+      color: #fff;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      text-align: center;
+      word-wrap: break-word;
+    }
+    a.dialer {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #28a745;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a.dialer:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RCCG GOODNEWS PARISH - USSD GIVING</h1>
+    <label for="purpose">Select Purpose:</label>
+    <select id="purpose">
+      <option value="offering">Offering</option>
+      <option value="tithe">Tithe</option>
+      <option value="seed">Seed</option>
+      <option value="thanksgiving">Thanksgiving</option>
+      <option value="building">Building Project</option>
+      <option value="youth_offering">Youth Offering</option>
+      <option value="youth_tithe">Youth Tithe</option>
+      <option value="youth_seed">Youth Seed</option>
+      <option value="youth_project">Youth Project</option>
+    </select>
+
+    <label for="amount">Enter Amount (₦):</label>
+    <input type="number" id="amount" placeholder="e.g. 2000" />
+
+    <label for="bank">Select Bank/Fintech:</label>
+    <select id="bank">
+      <option value="access">Access Bank — *901#</option>
+      <option value="gtbank">GTBank — *737#</option>
+      <option value="zenith">Zenith Bank — *966#</option>
+      <option value="uba">UBA — *919#</option>
+      <option value="firstbank">First Bank — *894#</option>
+      <option value="fcmb">FCMB — *329#</option>
+      <option value="fidelity">Fidelity Bank — *770#</option>
+      <option value="union">Union Bank — *826#</option>
+      <option value="sterling">Sterling Bank — *822#</option>
+      <option value="polaris">Polaris Bank — *833#</option>
+      <option value="wema">Wema Bank — *945#</option>
+      <option value="keystone">Keystone Bank — *7111#</option>
+      <option value="ecobank">Ecobank — *326#</option>
+      <option value="stanbic">Stanbic IBTC — *909#</option>
+      <option value="carbon">Carbon — *1303#</option>
+      <option value="opay">OPay — *955#</option>
+      <option value="paga">Paga — *242#</option>
+      <option value="palmpay">PalmPay — *861#</option>
+      <option value="jaiz">Jaiz Bank — *773#</option>
+      <option value="heritage">Heritage Bank — *322#</option>
+      <option value="unity">Unity Bank — *7799#</option>
+      <option value="globus">Globus Bank — *989#</option>
+    </select>
+
+    <button onclick="generateUSSD()">Generate USSD Code</button>
+
+    <div id="output" class="output" style="display:none;"></div>
+  </div>
+
+  <script>
+    function generateUSSD() {
+      const purpose = document.getElementById('purpose').value;
+      const amount = document.getElementById('amount').value;
+      const bank = document.getElementById('bank').value;
+      let accountNumber = "5862010959";
+      let accountName = "RCCG GOODNEWS PARISH";
+
+      if (purpose.includes("youth")) {
+        accountNumber = "5860197300";
+        accountName = "RCCG GOODNEWS PARISH YOUTH ACCOUNT";
+      }
+
+      const ussdMap = {
+        access: `*901*2*${amount}*${accountNumber}#`,
+        gtbank: `*737*2*${amount}*${accountNumber}#`,
+        zenith: `*966*${amount}*${accountNumber}#`,
+        uba: `*919*4*${accountNumber}*${amount}#`,
+        firstbank: `*894*${amount}*${accountNumber}#`,
+        fcmb: `*329*${amount}*${accountNumber}#`,
+        fidelity: `*770*${accountNumber}*${amount}#`,
+        union: `*826*${amount}*${accountNumber}#`,
+        sterling: `*822*5*${accountNumber}*${amount}#`,
+        polaris: `*833*${amount}*${accountNumber}#`,
+        wema: `*945*${accountNumber}*${amount}#`,
+        keystone: `*7111*${accountNumber}*${amount}#`,
+        ecobank: `*326*${amount}*${accountNumber}#`,
+        stanbic: `*909*22*${accountNumber}*${amount}#`,
+        carbon: `*1303*${accountNumber}*${amount}#`,
+        opay: `*955*3*${amount}*${accountNumber}#`,
+        paga: `*242*2*${amount}*${accountNumber}#`,
+        palmpay: `*861*${accountNumber}*${amount}#`,
+        jaiz: `*773*${amount}*${accountNumber}#`,
+        heritage: `*322*${amount}*${accountNumber}#`,
+        unity: `*7799*${accountNumber}*${amount}#`,
+        globus: `*989*${accountNumber}*${amount}#`
+      };
+
+      const ussdCode = ussdMap[bank];
+
+      if (!amount || !ussdCode) {
+        alert("Please enter amount and select a valid bank.");
+        return;
+      }
+
+      const outputDiv = document.getElementById('output');
+      outputDiv.style.display = 'block';
+      outputDiv.innerHTML = `
+        <strong>Account:</strong> ${accountName} <br>
+        <strong>USSD Code:</strong> ${ussdCode} <br>
+        <button onclick="navigator.clipboard.writeText('${ussdCode}')">Copy Code</button>
+        <a class="dialer" href="tel:${ussdCode.replace('#','%23')}">Open Dialer</a>
+      `;
+    }
+  </script>
+</body>
+</html>
